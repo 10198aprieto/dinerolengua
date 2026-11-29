@@ -14,6 +14,7 @@ import { sendStudentReminder } from "@/lib/student-reminder.functions";
 import { PiggyCelebration, type PiggyCelebrationHandle } from "@/components/piggy-celebration";
 import { shouldCelebrateSave } from "@/lib/coin-timeline";
 import { quickFinePayload, QUICK_FINE_CENTS } from "@/lib/quick-fine";
+import { groupFines } from "@/lib/group-fines";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -51,6 +52,7 @@ function Dashboard() {
   const [studentsOpen, setStudentsOpen] = useState(false);
   const [allowedClasses, setAllowedClasses] = useState<ClassName[]>([]);
   const [quickBusy, setQuickBusy] = useState<string | null>(null);
+  const [detailKey, setDetailKey] = useState<string | null>(null);
 
   async function saveStudentEmail(student: Student, email: string) {
     const value = email.trim() || null;
@@ -107,7 +109,8 @@ function Dashboard() {
       ? classes
       : classes.filter((c) => roles.some((r) => r.role === "delegate" && r.class_name === c));
     setAllowedClasses(allowed);
-    if (allowed.length && !allowed.includes(activeClass)) setActiveClass(allowed[0]!);
+    const firstAllowed = allowed[0];
+    if (firstAllowed && !allowed.includes(activeClass)) setActiveClass(firstAllowed);
     if (profile?.display_name) setProfileName(profile.display_name);
     else await supabase.from("profiles").upsert({ id: user.id, display_name: "Profesor" });
     setLoading(false);
@@ -117,6 +120,8 @@ function Dashboard() {
 
   const classFines = fines.filter((fine) => fine.class_name === activeClass);
   const visibleFines = classFines.filter((fine) => status === "all" || (status === "paid" ? fine.is_paid : !fine.is_paid));
+  const groupedFines = groupFines(visibleFines);
+  const detailGroup = groupFines(classFines).find((group) => group.key === detailKey);
   const totals = useMemo(() => {
     const paid = classFines.filter((fine) => fine.is_paid).reduce((sum, fine) => sum + fine.amount_cents, 0);
     const pending = classFines.filter((fine) => !fine.is_paid).reduce((sum, fine) => sum + fine.amount_cents, 0);
@@ -212,7 +217,7 @@ function Dashboard() {
   }
 
   function openCreate() { setEditing(null); setDialogOpen(true); }
-  function openEdit(fine: Fine) { setEditing(fine); setActiveClass(fine.class_name as ClassName); setDialogOpen(true); }
+  function openEdit(fine: Fine) { setDetailKey(null); setEditing(fine); setActiveClass(fine.class_name as ClassName); setDialogOpen(true); }
 
   return (
     <main className="min-h-screen bg-background">
@@ -247,7 +252,7 @@ function Dashboard() {
 
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div><h2 className="font-display text-2xl font-bold">Historial de {activeClass}</h2><p className="text-sm text-muted-foreground">{classFines.length} {classFines.length === 1 ? "registro" : "registros"}</p></div>
+            <div><h2 className="font-display text-2xl font-bold">Historial de {activeClass}</h2><p className="text-sm text-muted-foreground">{groupedFines.length} {groupedFines.length === 1 ? "alumno" : "alumnos"}</p></div>
             <div className="flex gap-1 rounded-md border border-border bg-card p-1">
               {([['all', 'Todas'], ['pending', 'Pendientes'], ['paid', 'Pagadas']] as const).map(([value, label]) => <Button key={value} size="sm" variant={status === value ? "secondary" : "ghost"} onClick={() => setStatus(value)}>{label}</Button>)}
             </div>
@@ -257,12 +262,12 @@ function Dashboard() {
             <div className="empty-state py-16 text-center"><Coins className="mx-auto mb-4 size-10 text-muted-foreground" /><h3 className="font-display text-xl font-bold">La hucha está vacía</h3><p className="mt-1 text-sm text-muted-foreground">No hay multas en esta vista.</p><Button className="mt-5" onClick={openCreate}><Plus /> Añadir la primera</Button></div>
           ) : (
             <div className="space-y-2">
-              {visibleFines.map((fine) => (
-                <article key={fine.id} className="record-row grid grid-cols-[1fr_auto] items-center gap-3 rounded-md border border-border bg-card px-4 py-3 sm:grid-cols-[1fr_120px_130px_auto]">
-                  <div className="min-w-0"><p className="truncate font-semibold">{fine.student_name}</p><p className="truncate text-xs text-muted-foreground">{new Date(`${fine.occurred_on}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" })}{fine.notes ? ` · ${fine.notes}` : ""}</p></div>
-                  <p className="font-display text-xl font-bold">{money(fine.amount_cents)}</p>
-                  <Button size="sm" variant={fine.is_paid ? "secondary" : "outline"} className="justify-self-start" onClick={() => togglePaid(fine)}>{fine.is_paid ? <Check /> : <ChevronRight />}{fine.is_paid ? "Pagada" : "Pendiente"}</Button>
-                  <div className="flex justify-end gap-1"><Button variant="ghost" size="icon" onClick={() => openEdit(fine)} aria-label="Editar multa" title="Editar"><Pencil /></Button><Button variant="ghost" size="icon" onClick={() => removeFine(fine)} aria-label="Eliminar multa" title="Eliminar"><Trash2 /></Button></div>
+              {groupedFines.map((group) => (
+                <article key={group.key} className="record-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-border bg-card px-4 py-3 sm:grid-cols-[minmax(0,1fr)_120px_100px_130px]">
+                  <div className="min-w-0"><p className="break-words font-semibold">{group.student_name}</p><p className="text-xs text-muted-foreground">{group.pending_cents > 0 && group.paid_cents > 0 && <>Ya pagado: {money(group.paid_cents)} · </>}{group.fines.length} {group.fines.length === 1 ? "multa" : "multas"}</p></div>
+                  <p className="font-display text-xl font-bold">{money(group.pending_cents > 0 ? group.pending_cents : group.paid_cents)}</p>
+                  <span className="inline-flex items-center gap-2 text-sm">{group.pending_cents > 0 ? <ChevronRight className="size-4" /> : <Check className="size-4" />}{group.pending_cents > 0 ? "Debe" : "Pagado"}</span>
+                  <Button variant="outline" size="sm" onClick={() => setDetailKey(group.key)} aria-label={`Ver multas de ${group.student_name}`}><ChevronRight />Ver multas</Button>
                 </article>
               ))}
             </div>
@@ -270,6 +275,23 @@ function Dashboard() {
         </section>
       </div>
 
+      <Dialog open={Boolean(detailGroup)} onOpenChange={(open) => { if (!open) setDetailKey(null); }}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+          <DialogHeader><DialogTitle className="break-words font-display text-2xl">Multas de {detailGroup?.student_name}</DialogTitle><DialogDescription>Pendiente: {money(detailGroup?.pending_cents ?? 0)} · Pagado: {money(detailGroup?.paid_cents ?? 0)}</DialogDescription></DialogHeader>
+          <div className="divide-y divide-border">
+            {detailGroup?.fines.map((fine) => (
+              <div key={fine.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div className="min-w-0 flex-1"><p className="font-semibold">{money(fine.amount_cents)}</p><p className="break-words text-xs text-muted-foreground">{new Date(`${fine.occurred_on}T12:00:00`).toLocaleDateString("es-ES")}{fine.notes ? ` · ${fine.notes}` : ""}</p></div>
+                <div className="flex items-center gap-1">
+                  <Button size="sm" variant={fine.is_paid ? "secondary" : "outline"} onClick={() => togglePaid(fine)}>{fine.is_paid ? <Check /> : <ChevronRight />}{fine.is_paid ? "Pagada" : "Pendiente"}</Button>
+                  <Button variant="ghost" size="icon" onClick={() => openEdit(fine)} aria-label="Editar multa" title="Editar"><Pencil /></Button>
+                  <Button variant="ghost" size="icon" onClick={() => removeFine(fine)} aria-label="Eliminar multa" title="Eliminar"><Trash2 /></Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
       <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditing(null); }}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
           <DialogHeader><DialogTitle className="font-display text-2xl">{editing ? "Editar multa" : `Nueva multa · ${activeClass}`}</DialogTitle><DialogDescription>Elige el alumno y escribe el importe en euros.</DialogDescription></DialogHeader>
