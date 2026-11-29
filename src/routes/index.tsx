@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ClassPodium } from "@/components/class-podium";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -136,6 +137,8 @@ function Index() {
           <Summary icon={<WalletCards />} label="Pendiente" value={money(totals.pending)} tone="warning" />
           <Summary icon={<Coins />} label="Total" value={money(totals.total)} tone="primary" />
         </section>
+
+        <ClassPodium fines={fines} className={activeClass} loading={loading} />
 
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

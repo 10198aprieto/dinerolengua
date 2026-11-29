@@ -163,6 +163,12 @@
   .summary-icon-primary { background: color-mix(in oklch, var(--primary) 14%, var(--card)); color: var(--primary); }
   .record-row { transition: transform 160ms ease, border-color 160ms ease; }
   .record-row:hover { transform: translateY(-1px); border-color: var(--primary); }
+  .podium-place-1 { grid-column: 2; grid-row: 1; }
+  .podium-place-2 { grid-column: 1; grid-row: 1; }
+  .podium-place-3 { grid-column: 3; grid-row: 1; }
+  .podium-place-1 .podium-step { height: 7rem; background: var(--warning-soft); color: var(--warning); }
+  .podium-place-2 .podium-step { height: 5rem; background: var(--muted); color: var(--muted-foreground); }
+  .podium-place-3 .podium-step { height: 3.5rem; background: var(--accent); color: var(--accent-foreground); }
   .piggy-celebration { animation: celebration-in 180ms ease-out both; }
   .piggy-bank { filter: drop-shadow(0 5px 0 var(--border)); }
   .falling-coin { position: absolute; top: 0; left: 50%; z-index: 1; display: grid; width: 2rem; height: 2rem; place-items: center; border: 2px solid var(--warning); border-radius: 999px; background: var(--warning-soft); color: var(--warning); font-family: var(--font-display); font-weight: 800; opacity: 0; }

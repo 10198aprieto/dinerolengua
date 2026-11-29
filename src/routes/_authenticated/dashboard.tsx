@@ -15,6 +15,7 @@ import { PiggyCelebration, type PiggyCelebrationHandle } from "@/components/pigg
 import { shouldCelebrateSave } from "@/lib/coin-timeline";
 import { quickFinePayload, QUICK_FINE_CENTS } from "@/lib/quick-fine";
 import { groupFines } from "@/lib/group-fines";
+import { ClassPodium } from "@/components/class-podium";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -249,6 +250,8 @@ function Dashboard() {
           <Summary icon={<WalletCards />} label="Pendiente" value={money(totals.pending)} tone="warning" />
           <Summary icon={<Coins />} label="Total" value={money(totals.total)} tone="primary" />
         </section>
+
+        <ClassPodium fines={fines} className={activeClass} loading={loading} />
 
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
