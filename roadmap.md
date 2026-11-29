@@ -27,3 +27,5 @@
 - [x] Añadir al pie de página el enlace «Código (Repositorio de GitHub)» al repositorio del proyecto.
 - [x] Botón de acceso rápido «+0,10 €» junto a cada alumno en el panel.
 - [x] Agrupar las deudas del panel por alumno y conservar edición, pago y eliminación en «Ver multas».
+- [x] Preparar tres prototipos visuales del top 3 acumulado del curso por clase.
+- [ ] Incorporar el top 3 por clase (pendiente de elegir diseño y confirmar si el total incluye multas pagadas).
