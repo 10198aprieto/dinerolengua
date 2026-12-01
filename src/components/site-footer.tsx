@@ -11,7 +11,7 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card">
+    <footer className="glass-bar mt-10">
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6">
         <nav aria-label="Información y documentos legales" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           {links.map(({ to, label }) => <Link key={to} to={to} className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">{label}</Link>)}

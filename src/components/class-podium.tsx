@@ -7,7 +7,7 @@ const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} 
 export function ClassPodium({ fines, className, loading }: { fines: GroupableFine[]; className: string; loading: boolean }) {
   const ranking = courseRanking(fines, className);
   return (
-    <section className="mb-8 border-y border-border py-6" aria-label={`Top 3 de ${className}`}>
+    <section className="glass-panel mb-8 rounded-3xl p-5 sm:p-7" aria-label={`Top 3 de ${className}`}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="flex items-center gap-2 font-display text-2xl font-bold"><Trophy className="size-5 text-primary" />Top 3 de {className}</h2><p className="mt-1 text-sm text-muted-foreground">Total de multas · Curso 2026–2027 · Pagadas y pendientes</p></div>
       </div>

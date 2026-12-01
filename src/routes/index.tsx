@@ -113,7 +113,7 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
+      <header className="glass-bar sticky top-0 z-40">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <img src={logoUrl} alt="Logo de La Hucha de Lengua" width={64} height={64} className="size-16 shrink-0 rounded-md object-contain" />
@@ -126,9 +126,9 @@ function Index() {
       </header>
 
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
-        <div className="mb-7"><p className="mb-1 text-sm font-semibold text-primary">CURSO 2026 · 2027</p><h1 className="font-display text-3xl font-bold sm:text-4xl">Contador de multas</h1><p className="mt-2 text-muted-foreground"><Link to="/metodologia" className="font-medium text-primary underline-offset-4 hover:underline">Para información de en qué consiste el juego, haz click aquí.</Link></p></div>
+        <div className="hero-in mb-7"><p className="mb-1 text-sm font-semibold text-primary">CURSO 2026 · 2027</p><h1 className="font-display text-3xl font-bold sm:text-4xl">Contador de multas</h1><p className="mt-2 text-muted-foreground"><Link to="/metodologia" className="font-medium text-primary underline-offset-4 hover:underline">Para información de en qué consiste el juego, haz click aquí.</Link></p></div>
 
-        <div className="mb-6 grid grid-cols-3 gap-2 rounded-md bg-secondary p-1.5">
+        <div className="glass-panel mb-6 grid grid-cols-2 gap-2 rounded-2xl p-1.5 sm:grid-cols-4">
           {classes.map((className) => <Button key={className} variant={activeClass === className ? "default" : "ghost"} className="h-11" onClick={() => setActiveClass(className)}>{className}</Button>)}
         </div>
 
@@ -150,7 +150,7 @@ function Index() {
           {loading ? <div className="py-16 text-center text-muted-foreground">Cargando registros…</div> : visibleFines.length === 0 ? (
             <div className="empty-state py-16 text-center"><Coins className="mx-auto mb-4 size-10 text-muted-foreground" /><h3 className="font-display text-xl font-bold">La hucha está vacía</h3><p className="mt-1 text-sm text-muted-foreground">No hay multas en esta vista.</p></div>
           ) : (
-            <div className="space-y-2">{visibleFines.map((fine) => {
+            <div className="stagger space-y-2">{visibleFines.map((fine) => {
               const owes = fine.pending_cents > 0;
               return (
                 <article key={fine.key} className="record-row grid grid-cols-[1fr_auto] items-center gap-3 rounded-md border border-border bg-card px-4 py-3 sm:grid-cols-[1fr_120px_130px]">

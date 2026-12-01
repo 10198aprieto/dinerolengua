@@ -30,3 +30,4 @@
 - [x] Preparar tres prototipos visuales del top 3 acumulado del curso por clase.
 - [x] Incorporar el podio top 3 por clase en el contador y el panel con totales del curso.
 - [x] Ranking por clase con todas las multas del curso (confirmado por el usuario).
+- [x] Rediseño moderno: colores nuevos, cristal líquido y animaciones.

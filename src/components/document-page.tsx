@@ -7,7 +7,7 @@ export type DocumentSection = { title: string; paragraphs: string[] };
 export function DocumentPage({ title, subtitle, sections }: { title: string; subtitle: string; sections: DocumentSection[] }) {
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
+      <header className="glass-bar sticky top-0 z-40">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link to="/" className="flex items-center gap-3">
             <img src="/android-chrome-512x512.png" alt="" width={56} height={56} className="size-14 shrink-0 object-contain" />

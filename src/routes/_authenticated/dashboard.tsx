@@ -222,7 +222,7 @@ function Dashboard() {
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card">
+      <header className="glass-bar sticky top-0 z-40">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <img src={logoUrl} alt="Logo de La Hucha de Lengua" width={64} height={64} className="size-16 shrink-0 rounded-md object-contain" />
@@ -236,12 +236,12 @@ function Dashboard() {
       </header>
 
       <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
-        <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="hero-in mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div><p className="mb-1 text-sm font-semibold text-primary">CURSO 2026 · 2027</p><h1 className="font-display text-3xl font-bold sm:text-4xl">Control de multas</h1><p className="mt-2 text-muted-foreground">Cada palabra cuenta. Cada céntimo también.</p></div>
           <div className="flex gap-2"><Button size="lg" variant="outline" onClick={() => setStudentsOpen(true)}><UserRound /> Alumnos</Button><Button size="lg" onClick={openCreate}><Plus /> Nueva multa</Button></div>
         </div>
 
-        <div className="mb-6 grid grid-cols-3 gap-2 rounded-md bg-secondary p-1.5">
+        <div className="glass-panel mb-6 grid grid-cols-2 gap-2 rounded-2xl p-1.5 sm:grid-cols-4">
           {allowedClasses.map((className) => <Button key={className} variant={activeClass === className ? "default" : "ghost"} className="h-11" onClick={() => setActiveClass(className)}>{className}</Button>)}
         </div>
 
@@ -264,7 +264,7 @@ function Dashboard() {
           {loading ? <div className="py-16 text-center text-muted-foreground">Cargando registros…</div> : visibleFines.length === 0 ? (
             <div className="empty-state py-16 text-center"><Coins className="mx-auto mb-4 size-10 text-muted-foreground" /><h3 className="font-display text-xl font-bold">La hucha está vacía</h3><p className="mt-1 text-sm text-muted-foreground">No hay multas en esta vista.</p><Button className="mt-5" onClick={openCreate}><Plus /> Añadir la primera</Button></div>
           ) : (
-            <div className="space-y-2">
+            <div className="stagger space-y-2">
               {groupedFines.map((group) => (
                 <article key={group.key} className="record-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-border bg-card px-4 py-3 sm:grid-cols-[minmax(0,1fr)_120px_100px_130px]">
                   <div className="min-w-0"><p className="break-words font-semibold">{group.student_name}</p><p className="text-xs text-muted-foreground">{group.pending_cents > 0 && group.paid_cents > 0 && <>Ya pagado: {money(group.paid_cents)} · </>}{group.fines.length} {group.fines.length === 1 ? "multa" : "multas"}</p></div>
@@ -353,7 +353,7 @@ function StudentField({ names, initial }: { names: string[]; initial: string }) 
   const [typed, setTyped] = useState(known ? "" : initial);
   const isNew = choice === NEW_STUDENT;
   return (
-    <div className="space-y-2">
+    <div className="stagger space-y-2">
       <Label htmlFor="student_select">Alumno</Label>
       {names.length > 0 && (
         <select id="student_select" value={choice} onChange={(e) => setChoice(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

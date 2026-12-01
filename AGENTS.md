@@ -17,3 +17,4 @@
 - Keep fine-save celebrations in a shared browser component driven by the audio playback clock, so coin impacts remain synchronized even after a delayed save.
 - Render the shared site footer in the root layout and give each informational document its own public route, shared document layout, and leaf metadata so links and presentation stay consistent.
 - Keep the site's legal identity (titular, tax id, address, contact channels) in one shared module that every legal document imports, so the four documents never disagree and no draft placeholder survives an update.
+- Liquid-glass look lives in shared style classes (glass-panel, glass-bar, glass-chip) and theme tokens in src/styles.css; reuse them instead of per-page colors so every page stays consistent.
