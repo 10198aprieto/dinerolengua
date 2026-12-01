@@ -29,4 +29,4 @@
 - [x] Agrupar las deudas del panel por alumno y conservar edición, pago y eliminación en «Ver multas».
 - [x] Preparar tres prototipos visuales del top 3 acumulado del curso por clase.
 - [x] Incorporar el podio top 3 por clase en el contador y el panel con totales del curso.
-- [ ] Confirmar si el ranking incluye multas pagadas (se usa el total acumulado mientras llega la respuesta).
+- [x] Ranking por clase con todas las multas del curso (confirmado por el usuario).
