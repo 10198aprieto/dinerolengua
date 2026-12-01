@@ -28,6 +28,7 @@ export type Database = {
           teacher_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           class_name: string
@@ -71,6 +72,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -95,6 +97,7 @@ export type Database = {
           teacher_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_name: string
           created_at?: string
@@ -123,6 +126,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           class_name?: string | null
           created_at?: string
@@ -148,7 +152,7 @@ export type Database = {
         Args: { _class: string; _user_id: string }
         Returns: boolean
       }
-      get_reminder_token: { Args: never; Returns: string }
+      get_reminder_token: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never
