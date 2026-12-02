@@ -14,3 +14,7 @@ export function quickFinePayload(teacherId: string, student: QuickFineStudent, o
     notes: null,
   };
 }
+
+export function bulkFinePayloads(teacherId: string, students: QuickFineStudent[], amountCents: number, occurredOn: string, notes: string | null) {
+  return students.map((student) => ({ ...quickFinePayload(teacherId, student, occurredOn), amount_cents: amountCents, notes }));
+}

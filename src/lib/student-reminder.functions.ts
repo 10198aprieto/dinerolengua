@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { studentReminderEmail } from "@/lib/reminder-email";
+import { studentLink, studentReminderEmail } from "@/lib/reminder-email";
 
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 export const sendStudentReminder = createServerFn({ method: "POST" })
@@ -13,7 +13,7 @@ export const sendStudentReminder = createServerFn({ method: "POST" })
     // Verify the caller can manage this student's class.
     const { data: student, error } = await supabase
       .from("students")
-      .select("id, full_name, class_name, email")
+      .select("id, full_name, class_name, email, access_token")
       .eq("id", data.studentId)
       .maybeSingle();
     if (error || !student) throw new Error("Alumno no encontrado");
@@ -37,7 +37,7 @@ export const sendStudentReminder = createServerFn({ method: "POST" })
         from: "La Hucha de Lengua <recuerda@dinerolengua.es>",
         to: [student.email],
         subject: `Recordatorio: debes ${money(owed)} a la hucha de Lengua`,
-        html: studentReminderEmail(student.full_name, student.class_name, owed),
+        html: studentReminderEmail(student.full_name, student.class_name, owed, studentLink(student.access_token)),
       }),
     });
     if (!res.ok) {

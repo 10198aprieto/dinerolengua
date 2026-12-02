@@ -14,40 +14,52 @@ const escapeHtml = (value: string) =>
     return entities[character] ?? character;
   });
 
+export const SITE_URL = "https://dinerolengua.es";
+export const studentLink = (token: string) => `${SITE_URL}/alumno/${token}`;
+
+// Mirrors the site's liquid-glass look: violet primary, soft lavender-to-aqua glass card, rounded corners.
 const shell = (greeting: string, content: string, footer: string) => `
 <!doctype html>
 <html lang="es">
-  <body style="margin:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#171717;">
-    <div style="max-width:680px;margin:0 auto;padding:42px 28px 48px;line-height:1.45;">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:32px;">
-        <tr>
-          <td style="width:150px;vertical-align:middle;">
-            <img src="${BRAND_LOGO_URL}" width="118" alt="Maristas Centro Cultural Vallisoletano" style="display:block;width:118px;height:auto;border:0;" />
-          </td>
-          <td style="vertical-align:middle;">
-            <h1 style="margin:0;color:#70ad47;font-size:25px;line-height:1.2;font-weight:700;">La Hucha de Lengua</h1>
-          </td>
-        </tr>
-      </table>
-      <p style="margin:0 0 28px;font-size:16px;">${greeting}</p>
-      <div style="font-size:16px;">${content}</div>
-      <p style="margin:22px 0 0;color:#a3a3a3;font-size:13px;">Centro Cultural Vallisoletano · 3.º/4.º ESO</p>
-      <p style="margin:48px 0 0;color:#a3a3a3;font-size:12px;line-height:1.45;">${footer}</p>
+  <body style="margin:0;background:#ffffff;font-family:'Nunito Sans',Arial,Helvetica,sans-serif;color:#1f1b33;">
+    <div style="max-width:640px;margin:0 auto;padding:32px 18px 40px;line-height:1.5;">
+      <div style="background:linear-gradient(135deg,#efe9ff 0%,#e6f7fb 100%);border:1px solid #e2dbff;border-radius:28px;padding:30px 26px;box-shadow:0 10px 40px -12px rgba(98,64,214,0.28);">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:26px;">
+          <tr>
+            <td style="width:76px;vertical-align:middle;">
+              <img src="${BRAND_LOGO_URL}" width="64" alt="La Hucha de Lengua" style="display:block;width:64px;height:auto;border:0;border-radius:14px;background:#ffffff;" />
+            </td>
+            <td style="vertical-align:middle;">
+              <p style="margin:0;color:#6240d6;font-size:12px;font-weight:700;letter-spacing:.08em;">CURSO 2026 · 2027</p>
+              <h1 style="margin:2px 0 0;color:#1f1b33;font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:24px;line-height:1.2;font-weight:800;">La Hucha de Lengua</h1>
+            </td>
+          </tr>
+        </table>
+        <div style="background:#ffffff;border-radius:20px;padding:24px 22px;border:1px solid #ece8fb;">
+          <p style="margin:0 0 18px;font-size:16px;">${greeting}</p>
+          <div style="font-size:16px;">${content}</div>
+        </div>
+        <p style="margin:18px 0 0;color:#7a7494;font-size:13px;text-align:center;">Centro Cultural Vallisoletano · 3.º/4.º ESO</p>
+      </div>
+      <p style="margin:28px 6px 0;color:#a3a0b5;font-size:12px;line-height:1.45;">${footer}</p>
     </div>
   </body>
 </html>`;
 
+const amountPill = (text: string) => `<span style="display:inline-block;background:#6240d6;color:#ffffff;border-radius:999px;padding:4px 14px;font-weight:800;">${text}</span>`;
+
 const automatedNotice =
   "Este correo se envía desde un sistema automatizado mediante <em>ReSend for Developers</em>, conectado con registros DNS al dominio dinerolengua.es. Este correo lleva incluida una trazabilidad mediante la cual el administrador del dominio puede ver a quién se envía y qué contiene dicho correo. <strong>Por favor, no responda este correo electrónico, ya que el remitente no acepta respuestas. Gracias.</strong>";
 
-export function studentReminderEmail(studentName: string, className: string, owedCents: number) {
+export function studentReminderEmail(studentName: string, className: string, owedCents: number, linkUrl?: string) {
   const safeName = escapeHtml(studentName);
   const safeClass = escapeHtml(className);
   return shell(
     `Hola, <strong>${safeName}</strong>:`,
-    `<p style="margin:0 0 14px;">Te recordamos que tienes pendiente <strong>${money(owedCents)}</strong> en la hucha de Lengua de <strong>${safeClass}</strong>.</p>
+    `<p style="margin:0 0 14px;">Te recordamos que tienes pendiente ${amountPill(money(owedCents))} en la hucha de Lengua de <strong>${safeClass}</strong>.</p>
      <p style="margin:0 0 18px;">Recuerda que, si no lo pagas en la última clase de Lengua de la semana, se te sumarán <strong>0,10 €</strong> en concepto de demora.</p>
-     <p style="margin:0;"><strong>¡Cada palabra cuenta!</strong></p>`,
+     ${linkUrl ? `<p style="margin:0 0 20px;text-align:center;"><a href="${escapeHtml(linkUrl)}" style="display:inline-block;background:#6240d6;color:#ffffff;text-decoration:none;font-weight:700;border-radius:14px;padding:12px 22px;">Ver mis multas e insignias</a></p>` : ""}
+     <p style="margin:0;color:#6240d6;"><strong>¡Cada palabra cuenta!</strong></p>`,
     `Has recibido este correo por estar inscrito en la lista de alumnos de “La Hucha de Lengua” en la clase ${safeClass}. ${automatedNotice}`,
   );
 }
@@ -64,7 +76,7 @@ export function teacherSummaryEmail(teacherName: string, summaries: TeacherClass
       const list = students.length
         ? `<ul style="margin:8px 0 10px;padding-left:22px;">${students.map((student) => `<li style="margin:4px 0;">${escapeHtml(student.name)}: <strong>${money(student.owed)}</strong></li>`).join("")}</ul><p style="margin:0 0 18px;">Total pendiente: <strong>${money(total)}</strong></p>`
         : `<p style="margin:8px 0 18px;">Nadie debe dinero.</p>`;
-      return `<h2 style="margin:20px 0 0;color:#70ad47;font-size:19px;">${escapeHtml(className)}</h2>${list}`;
+      return `<h2 style="margin:20px 0 0;color:#6240d6;font-size:19px;">${escapeHtml(className)}</h2>${list}`;
     })
     .join("");
 

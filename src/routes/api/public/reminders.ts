@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { timingSafeEqual } from "crypto";
-import { studentReminderEmail, teacherSummaryEmail } from "@/lib/reminder-email";
+import { studentLink, studentReminderEmail, teacherSummaryEmail } from "@/lib/reminder-email";
 
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 // Festivos (nacionales, Castilla y León y Valladolid) y vacaciones escolares aproximadas.
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/api/public/reminders")({
 
         const { data: students, error } = await supabaseAdmin
           .from("students")
-          .select("id, full_name, class_name, email, fines(amount_cents, is_paid)")
+          .select("id, full_name, class_name, email, access_token, fines(amount_cents, is_paid)")
           .not("email", "is", null);
         if (error) return new Response(error.message, { status: 500 });
 
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/api/public/reminders")({
               from: "La Hucha de Lengua <recuerda@dinerolengua.es>",
               to: [s.email],
               subject: `Recordatorio: debes ${money(owed)} a la hucha de Lengua`,
-              html: studentReminderEmail(s.full_name, s.class_name, owed),
+              html: studentReminderEmail(s.full_name, s.class_name, owed, studentLink(s.access_token)),
             }),
           });
           if (res.ok) sent++;

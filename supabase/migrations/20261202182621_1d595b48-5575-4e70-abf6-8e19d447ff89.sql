@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.get_student_by_token(uuid) FROM anon, authenticated;
