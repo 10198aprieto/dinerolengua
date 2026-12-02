@@ -89,6 +89,7 @@ export type Database = {
       }
       students: {
         Row: {
+          access_token: string
           class_name: string
           created_at: string
           email: string | null
@@ -99,6 +100,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          access_token?: string
           class_name: string
           created_at?: string
           email?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          access_token?: string
           class_name?: string
           created_at?: string
           email?: string | null
@@ -153,6 +156,7 @@ export type Database = {
         Returns: boolean
       }
       get_reminder_token: { Args: Record<PropertyKey, never>; Returns: string }
+      get_student_by_token: { Args: { _token: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
