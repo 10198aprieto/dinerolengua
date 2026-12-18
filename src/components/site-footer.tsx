@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { Github } from "lucide-react";
 
 const links = [
+  { to: "/podio", label: "Ranking mensual" },
   { to: "/metodologia", label: "Metodología" },
   { to: "/aviso-legal", label: "Aviso legal" },
   { to: "/politica-de-privacidad", label: "Política de privacidad" },
@@ -24,6 +26,7 @@ export function SiteFooter() {
             <Github className="size-4 shrink-0" aria-hidden="true" />
             Código (Repositorio de GitHub)
           </a>
+          <Button variant="link" className="h-auto p-0" onClick={() => window.dispatchEvent(new Event("cookie-settings"))}>Configurar cookies</Button>
         </nav>
         <div className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
           <p>© 2026 La Hucha de Lengua. Todos los derechos reservados.</p>

@@ -31,3 +31,7 @@
 - [x] Incorporar el podio top 3 por clase en el contador y el panel con totales del curso.
 - [x] Ranking por clase con todas las multas del curso (confirmado por el usuario).
 - [x] Rediseño moderno: colores nuevos, cristal líquido y animaciones.
+
+- [ ] Multas de golpe para alumnos seleccionados de la clase autorizada.
+- [ ] Ranking mensual en /podio e insignias de alumno.
+- [ ] Enlace personal en recordatorios Resend y nuevo estilo de correo.

@@ -5,8 +5,9 @@ const daysBetween = (from: string, to: string) => Math.floor((Date.parse(`${to}T
 
 /** Badges reward good behaviour of one student, given all of that student's fines and today's date (YYYY-MM-DD). */
 export function studentBadges(fines: BadgeFine[], today: string): Badge[] {
-  if (fines.length === 0) return [];
-  const last = fines.reduce((max, fine) => (fine.occurred_on > max ? fine.occurred_on : max), fines[0]!.occurred_on);
+  const first = fines[0];
+  if (!first) return [];
+  const last = fines.reduce((max, fine) => (fine.occurred_on > max ? fine.occurred_on : max), first.occurred_on);
   const quiet = daysBetween(last, today);
   const badges: Badge[] = [];
   if (fines.every((fine) => fine.is_paid)) badges.push({ id: "puntual", label: "Pagador puntual", emoji: "💰", hint: "No debe nada" });

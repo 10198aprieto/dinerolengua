@@ -15,7 +15,7 @@ export function monthlyRanking(fines: GroupableFine[], className: string, month:
 
 export function defaultMonth(today: string) {
   const month = today.slice(0, 7);
-  const first = COURSE_MONTHS[0]!;
-  const last = COURSE_MONTHS[COURSE_MONTHS.length - 1]!;
+  const first = COURSE_MONTHS[0] ?? "2026-09";
+  const last = COURSE_MONTHS[COURSE_MONTHS.length - 1] ?? "2027-08";
   return month < first ? first : month > last ? last : month;
 }
