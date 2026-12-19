@@ -15,7 +15,7 @@ const escapeHtml = (value: string) =>
   });
 
 export const SITE_URL = "https://dinerolengua.es";
-export const studentLink = (token: string) => `${SITE_URL}/alumno/${token}`;
+export const studentLink = (token: string) => `${SITE_URL}/alumno#${token}`;
 
 // Mirrors the site's liquid-glass look: violet primary, soft lavender-to-aqua glass card, rounded corners.
 const shell = (greeting: string, content: string, footer: string) => `

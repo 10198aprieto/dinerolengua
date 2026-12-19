@@ -11,6 +11,7 @@ export function FirebaseAnalytics() {
   useEffect(() => {
     let active = true;
     const update = async () => {
+      if (window.location.pathname === "/alumno") return;
       const allowed = await canTrack("analytics");
       if (!active) return;
       const app = getApps()[0];

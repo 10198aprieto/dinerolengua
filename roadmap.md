@@ -2,7 +2,7 @@
 
 - [x] Añadir metodología del PDF, pie con autoría y copyright, y cuatro páginas legales.
 - [x] Completar los documentos legales con la identidad del titular, NIF, domicilio, teléfono y correo de contacto.
-- [ ] Configurar un mecanismo de consentimiento de cookies que bloquee Analytics y AdSense hasta aceptar.
+- [x] Configurar un mecanismo de consentimiento de cookies que bloquee Analytics y AdSense hasta aceptar.
 
 - [x] Configurar Firebase Analytics con las credenciales guardadas.
 - [x] Mostrar públicamente el contador y el historial.
@@ -32,6 +32,8 @@
 - [x] Ranking por clase con todas las multas del curso (confirmado por el usuario).
 - [x] Rediseño moderno: colores nuevos, cristal líquido y animaciones.
 
-- [ ] Multas de golpe para alumnos seleccionados de la clase autorizada.
-- [ ] Ranking mensual en /podio e insignias de alumno.
-- [ ] Enlace personal en recordatorios Resend y nuevo estilo de correo.
+- [x] Multas de golpe para alumnos seleccionados de la clase autorizada.
+- [x] Ranking mensual en /podio e insignias de alumno.
+- [x] Enlace personal en recordatorios Resend y nuevo estilo de correo.
+
+- [ ] Comprobar guardado masivo y recordatorios con sesión docente real (bloqueado: Supabase externo no permite generar una sesión de prueba).

@@ -1,4 +1,7 @@
-import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, Coins, WalletCards } from "lucide-react";
 import { getStudentByToken } from "@/lib/student-link.functions";
 import { studentBadges } from "@/lib/badges";
@@ -6,11 +9,7 @@ import { Button } from "@/components/ui/button";
 
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 
-export const Route = createFileRoute("/alumno/$token")({
-  loader: async ({ params }) => {
-    if (!/^[0-9a-f-]{36}$/i.test(params.token)) throw notFound();
-    return getStudentByToken({ data: { token: params.token } });
-  },
+export const Route = createFileRoute("/alumno")({
   head: () => ({
     meta: [
       { title: "Mis multas | La Hucha de Lengua" },
@@ -23,21 +22,25 @@ export const Route = createFileRoute("/alumno/$token")({
     ],
   }),
   component: StudentPage,
-  notFoundComponent: () => <Message title="Enlace no válido" text="Este enlace personal no existe o ha cambiado." />,
-  errorComponent: StudentError,
 });
-
-function StudentError({ reset }: ErrorComponentProps) {
-  const router = useRouter();
-  return <Message title="No se pudo cargar tu ficha" text="Inténtalo de nuevo en unos segundos." action={<Button onClick={() => { void router.invalidate(); reset(); }}>Reintentar</Button>} />;
-}
 
 function Message({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
   return <main className="mx-auto max-w-lg px-4 py-24 text-center"><h1 className="font-display text-3xl font-bold">{title}</h1><p className="mt-2 text-muted-foreground">{text}</p><div className="mt-6 flex justify-center gap-2">{action}<Button asChild variant="outline"><Link to="/">Ir al contador</Link></Button></div></main>;
 }
 
 function StudentPage() {
-  const student = Route.useLoaderData();
+  const loadStudent = useServerFn(getStudentByToken);
+  const [token, setToken] = useState<string | null>(null);
+  useEffect(() => {
+    const stored = window.location.hash.slice(1) || (window as Window & { studentAccessToken?: string }).studentAccessToken || "";
+    setToken(stored);
+    if (stored) { try { sessionStorage.setItem("student-personal-token", stored); } catch {} }
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
+  }, []);
+  const query = useQuery({ queryKey: ["student-personal", token], queryFn: () => loadStudent({ data: { token: token ?? "" } }), enabled: Boolean(token && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)), retry: false });
+  if (token === null || (token && query.isPending && query.fetchStatus !== "idle")) return <main className="mx-auto max-w-lg px-4 py-24 text-center">Cargando tu ficha…</main>;
+  if (!query.data) return <Message title="Enlace no válido" text="Abre el enlace personal completo que aparece en tu correo." />;
+  const student = query.data;
   const pending = student.fines.filter((f) => !f.is_paid).reduce((s, f) => s + f.amount_cents, 0);
   const paid = student.fines.filter((f) => f.is_paid).reduce((s, f) => s + f.amount_cents, 0);
   const badges = studentBadges(student.fines, new Date().toISOString().slice(0, 10));

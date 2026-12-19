@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AlumnoRouteImport } from './routes/alumno'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as MetodologiaRouteImport } from './routes/metodologia'
 import { Route as PodioRouteImport } from './routes/podio'
@@ -18,7 +19,6 @@ import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cook
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as TerminosDeUsoRouteImport } from './routes/terminos-de-uso'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AlumnoTokenRouteImport } from './routes/alumno/$token'
 import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlumnoRoute = AlumnoRouteImport.update({
+  id: '/alumno',
+  path: '/alumno',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AvisoLegalRoute = AvisoLegalRouteImport.update({
@@ -65,11 +70,6 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AlumnoTokenRoute = AlumnoTokenRouteImport.update({
-  id: '/alumno/$token',
-  path: '/alumno/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicRemindersRoute = ApiPublicRemindersRouteImport.update({
   id: '/api/public/reminders',
   path: '/api/public/reminders',
@@ -78,6 +78,7 @@ const ApiPublicRemindersRoute = ApiPublicRemindersRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alumno': typeof AlumnoRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/metodologia': typeof MetodologiaRoute
   '/podio': typeof PodioRoute
@@ -85,11 +86,11 @@ export interface FileRoutesByFullPath {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/terminos-de-uso': typeof TerminosDeUsoRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/alumno/$token': typeof AlumnoTokenRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alumno': typeof AlumnoRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/metodologia': typeof MetodologiaRoute
   '/podio': typeof PodioRoute
@@ -97,13 +98,13 @@ export interface FileRoutesByTo {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/terminos-de-uso': typeof TerminosDeUsoRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/alumno/$token': typeof AlumnoTokenRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/alumno': typeof AlumnoRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/metodologia': typeof MetodologiaRoute
   '/podio': typeof PodioRoute
@@ -111,13 +112,13 @@ export interface FileRoutesById {
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/terminos-de-uso': typeof TerminosDeUsoRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/alumno/$token': typeof AlumnoTokenRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/alumno'
     | '/aviso-legal'
     | '/metodologia'
     | '/podio'
@@ -125,11 +126,11 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/terminos-de-uso'
     | '/dashboard'
-    | '/alumno/$token'
     | '/api/public/reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/alumno'
     | '/aviso-legal'
     | '/metodologia'
     | '/podio'
@@ -137,12 +138,12 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/terminos-de-uso'
     | '/dashboard'
-    | '/alumno/$token'
     | '/api/public/reminders'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/alumno'
     | '/aviso-legal'
     | '/metodologia'
     | '/podio'
@@ -150,20 +151,19 @@ export interface FileRouteTypes {
     | '/politica-de-privacidad'
     | '/terminos-de-uso'
     | '/_authenticated/dashboard'
-    | '/alumno/$token'
     | '/api/public/reminders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AlumnoRoute: typeof AlumnoRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   MetodologiaRoute: typeof MetodologiaRoute
   PodioRoute: typeof PodioRoute
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   TerminosDeUsoRoute: typeof TerminosDeUsoRoute
-  AlumnoTokenRoute: typeof AlumnoTokenRoute
   ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
 }
 
@@ -181,6 +181,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alumno': {
+      id: '/alumno'
+      path: '/alumno'
+      fullPath: '/alumno'
+      preLoaderRoute: typeof AlumnoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aviso-legal': {
@@ -232,13 +239,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/alumno/$token': {
-      id: '/alumno/$token'
-      path: '/alumno/$token'
-      fullPath: '/alumno/$token'
-      preLoaderRoute: typeof AlumnoTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/reminders': {
       id: '/api/public/reminders'
       path: '/api/public/reminders'
@@ -263,13 +263,13 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AlumnoRoute: AlumnoRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   MetodologiaRoute: MetodologiaRoute,
   PodioRoute: PodioRoute,
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   TerminosDeUsoRoute: TerminosDeUsoRoute,
-  AlumnoTokenRoute: AlumnoTokenRoute,
   ApiPublicRemindersRoute: ApiPublicRemindersRoute,
 }
 export const routeTree = rootRouteImport

@@ -29,6 +29,12 @@ export function CookieConsent() {
     return () => { off(); window.removeEventListener("cookie-settings", edit); };
   }, []);
   useEffect(() => {
+    const content = document.getElementById("site-content");
+    if (!content || !open || policy) return;
+    content.inert = true;
+    return () => { content.inert = false; };
+  }, [open, policy]);
+  useEffect(() => {
     if (!open || !policy || !panel.current) return;
     const element = panel.current;
     const resize = () => { document.body.style.paddingBottom = `${element.offsetHeight + 16}px`; };

@@ -26,11 +26,12 @@ const monthLabel = (month: string) => new Date(`${month}-15T12:00:00`).toLocaleD
 
 function PodioPage() {
   const [fines, setFines] = useState<Tables<"fines">[]>([]);
+  const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [month, setMonth] = useState(() => defaultMonth(new Date().toISOString().slice(0, 10)));
   const [activeClass, setActiveClass] = useState<(typeof classes)[number]>("4ºA");
   useEffect(() => {
-    void supabase.from("fines").select("*").then(({ data }) => { setFines(data ?? []); setLoading(false); });
+    void supabase.from("fines").select("*").then(({ data, error }) => { setFines(data ?? []); setError(Boolean(error)); setLoading(false); }, () => { setError(true); setLoading(false); });
   }, []);
   const ranking = monthlyRanking(fines, activeClass, month);
   return (
@@ -49,7 +50,7 @@ function PodioPage() {
         <section className="glass-panel rounded-3xl p-5 sm:p-7" aria-label={`Top 3 de ${activeClass} en ${monthLabel(month)}`}>
           <h2 className="mb-1 flex items-center gap-2 font-display text-2xl font-bold"><Trophy className="size-5 text-primary" />Top 3 de {activeClass}</h2>
           <p className="mb-6 text-sm capitalize text-muted-foreground">{monthLabel(month)} · pagadas y pendientes</p>
-          {loading ? <p className="py-6 text-center text-muted-foreground">Cargando clasificación…</p> : ranking.length === 0 ? <p className="py-6 text-center text-muted-foreground">Nadie tiene multas este mes. ¡Mes limpio!</p> : <PodiumSteps ranking={ranking} />}
+          {error ? <p className="py-6 text-center text-muted-foreground">No se pudo cargar la clasificación. Vuelve a intentarlo más tarde.</p> : loading ? <p className="py-6 text-center text-muted-foreground">Cargando clasificación…</p> : ranking.length === 0 ? <p className="py-6 text-center text-muted-foreground">Nadie tiene multas este mes. ¡Mes limpio!</p> : <PodiumSteps ranking={ranking} />}
         </section>
       </div>
     </main>

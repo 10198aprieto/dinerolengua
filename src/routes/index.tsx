@@ -139,6 +139,7 @@ function Index() {
         </section>
 
         <ClassPodium fines={fines} className={activeClass} loading={loading} />
+        <Link to="/podio" className="mb-6 inline-block font-semibold text-primary underline">Ver ranking mensual</Link>
 
         <section>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
