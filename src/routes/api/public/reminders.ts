@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { timingSafeEqual } from "crypto";
 import { studentLink, studentReminderEmail, teacherSummaryEmail } from "@/lib/reminder-email";
+import { remindersPaused } from "@/lib/reminder-pause";
 
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 // Festivos (nacionales, Castilla y León y Valladolid) y vacaciones escolares aproximadas.
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/api/public/reminders")({
         const force = new URL(request.url).searchParams.get("force") === "1";
         const dateKey = `${part("year")}-${part("month")}-${part("day")}`;
         const weekday = part("weekday");
+        if (remindersPaused(dateKey)) return Response.json({ skipped: true, reason: "holiday_pause", pausedThrough: "2027-01-10" });
         if (!force && (part("hour") !== "07" || (weekday !== "Fri" && weekday !== "Sun") || HOLIDAYS.has(dateKey))) {
           return Response.json({ skipped: true });
         }

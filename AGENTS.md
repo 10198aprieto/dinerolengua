@@ -22,3 +22,4 @@
 - Student links are bearer capabilities in URL fragments, captured and removed before analytics loads; resolve through a service-role RPC that projects one student, with no email, writes, caching or referrer disclosure.
 - Monthly ranking and badge rules live in pure tested modules; batch fines use one atomic insert under existing class RLS.
 - Consent is centralized in the supplied purpose module and default head script; gate Google initialization and preserve independent choices.
+- Temporary reminder pauses use a shared Madrid-date predicate for manual and scheduled sends; guard the existing cron command as well so published sends stop immediately without needing a redeploy.

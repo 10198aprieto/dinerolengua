@@ -64,6 +64,17 @@ export function studentReminderEmail(studentName: string, className: string, owe
   );
 }
 
+export function holidayGreetingEmail() {
+  return shell(
+    "¡Felices fiestas!",
+    `<h2 style="margin:0 0 16px;color:#6240d6;font-size:23px;">¡Feliz Navidad y próspero 2027!</h2>
+     <p style="margin:0 0 16px;">Desde La Hucha de Lengua te deseamos unas felices fiestas y un descanso lleno de buenos momentos junto a tus seres queridos.</p>
+     <p style="margin:0 0 16px;">Durante estas vacaciones, los recordatorios estarán pausados hasta el <strong>10 de enero de 2027, incluido</strong>. Después volverán en su horario habitual.</p>
+     <p style="margin:0;color:#6240d6;"><strong>¡Disfruta del descanso y nos vemos a la vuelta!</strong></p>`,
+    `Recibes esta felicitación por formar parte de La Hucha de Lengua. ${automatedNotice}`,
+  );
+}
+
 export type TeacherClassSummary = {
   className: string;
   students: Array<{ name: string; owed: number }>;

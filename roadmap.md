@@ -37,3 +37,6 @@
 - [x] Enlace personal en recordatorios Resend y nuevo estilo de correo.
 
 - [ ] Comprobar guardado masivo y recordatorios con sesión docente real (bloqueado: Supabase externo no permite generar una sesión de prueba).
+
+- [x] Enviar felicitación de fiestas a los destinatarios registrados con correo.
+- [x] Pausar recordatorios hasta el 10 de enero de 2027 inclusive y comprobar la reanudación automática.

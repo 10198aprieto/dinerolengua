@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { studentLink, studentReminderEmail } from "@/lib/reminder-email";
+import { madridDate, remindersPaused } from "@/lib/reminder-pause";
 
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 export const sendStudentReminder = createServerFn({ method: "POST" })
@@ -9,6 +10,7 @@ export const sendStudentReminder = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ studentId: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
     const { supabase } = context;
+    if (remindersPaused(madridDate(new Date()))) throw new Error("Recordatorios pausados hasta el 10 de enero de 2027, incluido.");
 
     // Verify the caller can manage this student's class.
     const { data: student, error } = await supabase
