@@ -148,7 +148,37 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_fines: {
+        Row: {
+          amount_cents: number | null
+          class_name: string | null
+          created_at: string | null
+          id: string | null
+          is_paid: boolean | null
+          occurred_on: string | null
+          student_name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          class_name?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_paid?: boolean | null
+          occurred_on?: string | null
+          student_name?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          class_name?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_paid?: boolean | null
+          occurred_on?: string | null
+          student_name?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       can_manage_class: {
