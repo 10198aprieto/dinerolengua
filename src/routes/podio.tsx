@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, Trophy } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import type { Tables } from "@/integrations/supabase/types";
+import { getPublicFines, type PublicFine } from "@/lib/public-fines.functions";
 import { Button } from "@/components/ui/button";
 import { PodiumSteps } from "@/components/class-podium";
 import { COURSE_MONTHS, defaultMonth, monthlyRanking } from "@/lib/monthly-ranking";
@@ -25,13 +24,13 @@ const classes = ["3ºA", "4ºA", "4ºB", "4ºC"] as const;
 const monthLabel = (month: string) => new Date(`${month}-15T12:00:00`).toLocaleDateString("es-ES", { month: "long", year: "numeric" });
 
 function PodioPage() {
-  const [fines, setFines] = useState<Tables<"fines">[]>([]);
+  const [fines, setFines] = useState<PublicFine[]>([]);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [month, setMonth] = useState(() => defaultMonth(new Date().toISOString().slice(0, 10)));
   const [activeClass, setActiveClass] = useState<(typeof classes)[number]>("4ºA");
   useEffect(() => {
-    void supabase.from("fines").select("*").then(({ data, error }) => { setFines(data ?? []); setError(Boolean(error)); setLoading(false); }, () => { setError(true); setLoading(false); });
+    void getPublicFines().then((data) => { setFines(data); setLoading(false); }, () => { setError(true); setLoading(false); });
   }, []);
   const ranking = monthlyRanking(fines, activeClass, month);
   return (

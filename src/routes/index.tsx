@@ -4,7 +4,7 @@ import { Check, ChevronRight, Coins, LockKeyhole, LogIn, Mail, Settings, WalletC
 import { supabase } from "@/integrations/supabase/client";
 const logoUrl = "/android-chrome-512x512.png";
 import { createTeacherAccount } from "@/lib/teacher-account.functions";
-import type { Tables } from "@/integrations/supabase/types";
+import { getPublicFines, type PublicFine } from "@/lib/public-fines.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Fine = Tables<"fines">;
+type Fine = PublicFine;
 type ClassName = "3ºA" | "4ºA" | "4ºB" | "4ºC";
 const classes: ClassName[] = ["3ºA", "4ºA", "4ºB", "4ºC"];
 const money = (cents: number) => `${(cents / 100).toFixed(2).replace(".", ",")} €`;
@@ -41,8 +41,10 @@ function Index() {
   const [mode, setMode] = useState<"login" | "signup">("login");
 
   useEffect(() => {
-    void supabase.from("fines").select("*").order("occurred_on", { ascending: false }).order("created_at", { ascending: false }).then(({ data }) => {
-      setFines(data ?? []);
+    void getPublicFines().then((data) => {
+      setFines(data);
+      setLoading(false);
+    }, () => {
       setLoading(false);
     });
     void supabase.auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
